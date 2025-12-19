@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Por que eu te amo?</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 10s linear infinite;
+      opacity: 0.7;
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before { left: -7px; }
+    .heart::after { top: -7px; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg); }
+      100% { transform: translateY(-10vh) rotate(45deg); }
+    }
+
+    .container {
+      text-align: center;
+      z-index: 10;
+      padding: 20px;
+      max-width: 600px;
+    }
+
+    h1 { margin-bottom: 30px; }
+
+    .gift {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 30px;
+      background: linear-gradient(135deg, #c40000, #ff1a1a);
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(255,0,0,0.6);
+      transition: transform 0.2s;
+    }
+
+    .gift.open { animation: openBox 0.6s ease; }
+
+    @keyframes openBox {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1) rotate(-3deg); }
+      100% { transform: scale(1); }
+    }
+
+    .gift::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 20px;
+      background: #ffd6d6;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .gift::after {
+      content: '';
+      position: absolute;
+      height: 100%;
+      width: 20px;
+      background: #ffd6d6;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .name {
+      position: relative;
+      font-size: 1.8em;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    .message { min-height: 90px; line-height: 1.5; }
+    .counter { opacity: 0.7; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Por que eu te amo?</h1>
+    <div class="gift" id="gift" onclick="abrirCaixa()"><div class="name">Erika</div></div>
+    <audio id="music" loop>
+  <source src="https://docs.google.com/uc?export=download&id=1B8fyOjavE8UIJZoMIH6o_ielOMV_twrL" type="audio/mpeg">
+</audio>
+    <div class="message" id="message">Clique na caixa 💝</div>
+    <div class="counter" id="counter"></div>
+  </div>
+
+<script>
+const motivos = ["Porque você foi minha salvação.","Porque você é acolhedora e não me menosprezou.","Porque você é a mulher que eu pedi pra Deus.","Porque você me encantou com sua voz desde a primeira vez que ouvi.","Porque você é linda.","Porque seus olhos brilham.","Porque você é simpática e solidária.","Porque você me apoiou quando mais precisei.","Porque você não me deixou.","Porque você me mostrou seu mundo pelo rave.","Porque você me escutou e se preocupou.","Porque você é incrível.","Porque você é o meu motivo de tudo.","Porque você me faz me sentir invencível.","Porque você me tornou mais homem do que nunca.","Porque você me deseja.","Porque você me cura todos os dias.","Porque você se entrega pra mim com muita vontade.","Porque você é corajosa.","Porque você é forte.","Porque você é dedicada.","Porque você é a maior parceira que alguém pode ter.","Porque você me agrada sempre.","Porque você me trata como seu rei.","Porque você sorri e o sol te ilumina como um anjo.","Porque você nunca me julgou.","Porque você buscou me incluir.","Porque você errou mas mudou por mim.","Porque você é fiel.","Porque você sempre olha pra mim com admiração.","Porque você aceitou todas minhas diferenças.","Porque você aceitou todos meus defeitos.","Porque você faz muita falta.","Porque você é simplesmente você.","Porque você me deu o maior presente da minha vida.","Porque você acredita em mim mesmo quando pareço um louco.","Porque você me escolheu.","Porque você buscou meu ombro.","Porque você fala com delicadeza comigo.","Porque você tem curvas que eu amo.","Porque você me fez coisas que ninguém mais faria.","Porque você busca suprir minhas necessidades.","Porque você e eu escolhemos um futuro juntos.","Porque você é minha futura esposa.","Porque você vai ser uma pessoa bem-sucedida.","Porque você me defendeu contra seus pais mesmo que isso fosse perigoso pra você.","Porque você sentiu minha falta quando ninguém sentiu.","Porque você me faz feliz, muito mais que qualquer outra coisa.","Porque você se veste de uma forma estilosa.","Porque você me provoca e deveria todos os dias.","Porque você sempre me manda mensagem mesmo com raiva.","Porque você sempre me observa de longe.","Porque você chorou de saudades.","Porque você apoia meus sonhos.","Porque você acha linda a minha criança interior.","Porque você gosta das minhas loucuras.","Porque você quer casar comigo.","Porque você disse que nossos filhos terão meus olhos.","Porque você não liga pra quanto dinheiro eu tenho.","Porque você é tão fofa quanto um gatinho.","Porque você é grudenta e amorosa.","Porque você vai me receber em casa todos os dias.","Porque você sempre me chama pra sair.","Porque você me disse que eu sou o motivo de você viver.","Porque você me valoriza e reconhece meu esforço.","Porque você aceitou meu corpo.","Porque você faz questão de me satisfazer.","Porque você é o motivo da alegria da minha casa.","Porque você aceita todos meus irmãos.","Porque você sempre me manda textinhos fofos.","Porque você me dá muito amor.","Porque você me guia nos meus momentos difíceis.","Porque você me abraçou com força no primeiro encontro.","Porque você realmente me ouviu e se interessou.","Porque você aceitou ver um filme infantil comigo e conseguiu fazer com que ele fosse muito importante.","Porque você me levou pra sua ETEC e mostrou pra todas suas amizades quem eu sou.","Porque você me assumiu publicamente, muito mais que qualquer pessoa.","Porque você criou um destaque só pra mim.","Porque você ama ver minhas fotos e vídeos.","Porque você sempre me incentiva.","Porque você quer que eu seja seu.","Porque você é só minha.","Porque você é minha princesa.","Porque você também é minha rainha.","Porque nada mais importa quando estou com você.","Porque você me faz ficar bem só de te ter me abraçando.","Porque você me faz confortável no seu toque físico.","Porque você é importante, muito mais que qualquer coisa.","Porque você aprovou minha fé.","Porque você sempre me aconselhou.","Porque você quis me proteger.","Porque você me olhou quando perguntaram se namorava.","Porque você me procurava e me procura sempre.","Porque você sempre me fez me divertir.","Porque você é um humano maravilhoso.","Porque você é cheirosa.","Porque você tem piercings incrivelmente bonitos.","Porque você é independente.","Porque você assume seus erros.","Porque você sempre fica no meu colo."];
+let index = 0;
+const msg = document.getElementById('message');
+const counter = document.getElementById('counter');
+const gift = document.getElementById('gift');
+const audio = document.getElementById('music');
+
+function abrirCaixa() {
+  gift.classList.remove('open');
+  void gift.offsetWidth;
+  gift.classList.add('open');
+  if (audio.paused) audio.play();
+  if (index < motivos.length) {
+    msg.textContent = motivos[index];
+    counter.textContent = `${index + 1} / ${motivos.length}`;
+    index++;
+  } else {
+    msg.textContent = 'Esses são apenas alguns dos infinitos motivos ❤️';
+    counter.textContent = '';
+  }
+}
+
+for (let i = 0; i < 30; i++) {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+  document.body.appendChild(heart);
+}
+</script>
+</body>
+</html>
